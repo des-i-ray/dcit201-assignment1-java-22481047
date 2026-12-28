@@ -139,7 +139,47 @@ All five vehicle types produced the expected details and fares.
 
 ## Question 3 – Polymorphism
 
-*To be completed after implementing and testing Question 3.*
+## Question 3 – Polymorphism
+
+**Topic:** Employee Payroll Management System
+
+This question demonstrates polymorphism in Java through an employee payroll management system.
+
+The `Employee` class is the parent class. `HourlyEmployee`, `CommissionEmployee`, and `Intern` extend it and provide their own implementations where necessary.
+
+### Polymorphism Demonstrated
+
+- **Runtime polymorphism:** The `calculatePay()` and `getRole()` methods are overridden by subclasses. An `Employee` reference can therefore call the appropriate subclass implementation at runtime.
+- **Compile-time polymorphism:** The `calculateBonus()` method is overloaded. It can calculate a default 10% bonus or a custom percentage bonus.
+
+The `Payroll` class also calculates the total payroll and describes employees using pattern matching with `instanceof`.
+
+### Test Output
+
+The program was tested with four employees.
+
+```text
+Staff
+[S001] Kwame Asante | Salaried | GHS 4500.00
+[H002] Abena Osei | Hourly | GHS 3800.00
+[C003] Yaw Darko | Commission | GHS 4500.00
+[I004] Efua Quaye | Intern | GHS 1200.00
+
+Total payroll
+GHS 14000.00
+
+Bonus for Abena Osei
+Default (10%): GHS 380.00
+Custom  (15%): GHS 570.00
+
+describe()
+Kwame Asante is paid a fixed amount.
+Abena Osei worked 180.0 hours.
+Yaw Darko sold GHS 50000.00 this month.
+Efua Quaye is paid a fixed amount.
+```
+
+The successful output demonstrates that each employee receives the correct pay according to their employee type.
 
 ## Question 4 – Abstraction
 
