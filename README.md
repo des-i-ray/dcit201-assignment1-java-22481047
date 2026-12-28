@@ -13,7 +13,7 @@ This assignment demonstrates the four major principles of Object-Oriented Progra
 3. Polymorphism
 4. Abstraction
 
-Each question is organised in a separate folder and inscludes its own test program.
+Each question is organised in a separate folder and includes its own test program.
 
 ## Project Structure
 
@@ -46,7 +46,14 @@ javac *.java
 java WalletTest
 ```
 
-The same approach applies to the other questions, using their respective test class names.
+For the other questions, use their respective folders and test classes:
+
+| Question | Folder | Test class |
+|---|---|---|
+| 1 | q1-encapsulation | WalletTest |
+| 2 | q2-inheritance | VehicleTest |
+| 3 | q3-polymorphism | EmployeeTest |
+| 4 | q4-abstraction | NotificationTest |
 
 ## Question 1 – Encapsulation
 
@@ -102,8 +109,6 @@ Kofi Boateng (055****890): GHS 1200.00 | transactions: 2
 
 ## Question 2 – Inheritance
 
-## Question 2 – Inheritance
-
 **Topic:** Vehicle Fare Management System
 
 This question demonstrates inheritance in Java through a vehicle fare management system.
@@ -139,8 +144,6 @@ All five vehicle types produced the expected details and fares.
 
 ## Question 3 – Polymorphism
 
-## Question 3 – Polymorphism
-
 **Topic:** Employee Payroll Management System
 
 This question demonstrates polymorphism in Java through an employee payroll management system.
@@ -155,8 +158,6 @@ The `Employee` class is the parent class. `HourlyEmployee`, `CommissionEmployee`
 The `Payroll` class also calculates the total payroll and describes employees using pattern matching with `instanceof`.
 
 ### Test Output
-
-The program was tested with four employees.
 
 ```text
 Staff
@@ -183,7 +184,49 @@ The successful output demonstrates that each employee receives the correct pay a
 
 ## Question 4 – Abstraction
 
-*To be completed after implementing and testing Question 4.*
+**Topic:** Notification Management System
+
+This question demonstrates abstraction using an abstract class and an interface to build a notification management system.
+
+The abstract `Notification` class contains shared recipient and message information, as well as common sending behaviour. `SmsNotification`, `EmailNotification`, and `PushNotification` extend this class and provide their own implementations of the abstract methods.
+
+### Abstraction Demonstrated
+
+- **Abstract class:** `Notification` defines common properties and methods while requiring subclasses to implement `getChannel()`, `isValidRecipient()`, and `getCost()`.
+- **Interface:** `Schedulable` defines the scheduling capability. SMS and Email notifications implement this interface, while Push notifications do not.
+- **Final method:** The `send()` method in `Notification` is declared `final`, preventing subclasses from changing the sending process.
+- **Runtime polymorphism:** `NotificationService` manages different notification types through a `List<Notification>`.
+
+The system validates recipients, calculates notification costs, sends notifications and schedules only valid notifications that support scheduling.
+
+### Test Output
+
+```text
+Long SMS length: 253 characters
+
+sendAll()
+SENT [SMS] to 0241234567 | "Lectures resume on Monday at 8..." | Cost: GHS 0.05
+SENT [SMS] to 0551234890 | "Reminder: end of semester exam..." | Cost: GHS 0.10
+SENT [Email] to ama.mensah@school.edu.gh | "Your results are ready." | Cost: GHS 0.00
+SENT [Push] to tok_abc123def456 | "Library closes at 6pm today." | Cost: GHS 0.00
+FAILED [SMS]: invalid recipient "12345"
+FAILED [Email]: invalid recipient "kofi.school.edu"
+FAILED [Push]: invalid recipient "tok_short"
+
+Total cost of valid notifications: GHS 0.15
+
+scheduleAll()
+SMS to 0241234567 scheduled for 2027-01-05 08:00
+SMS to 0551234890 scheduled for 2027-01-05 08:00
+Email to ama.mensah@school.edu.gh scheduled for 2027-01-05 08:00
+Skipped Push to tok_abc123def456 (not schedulable)
+Skipped SMS to 12345 (invalid recipient)
+Skipped Email to kofi.school.edu (invalid recipient)
+Skipped Push to tok_short (invalid recipient)
+Scheduled: 3
+```
+
+The successful output demonstrates recipient validation, cost calculation, notification sending and scheduling restrictions.
 
 ## AI Assistance Declaration
 
