@@ -1,3 +1,7 @@
+// Name: Acheampong Desiree Kurang
+// Student ID: 22481047
+// Question: 2 - Inheritance
+
 public class VehicleTest {
     public static void main(String[] args) {
         Vehicle[] fleet = {

@@ -1,3 +1,7 @@
+// Name: Acheampong Desiree Kurang
+// Student ID: 22481047
+// Question: 2 - Inheritance
+
 public class Vehicle {
 
     public static final double RATE_PER_KM = 1.50;
